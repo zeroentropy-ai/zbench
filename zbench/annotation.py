@@ -17,7 +17,7 @@ class EnsembleZELOAnnotator:
     def __init__(self, dataset_path: str, annotated_dataset_path: str, *, cycle_num: int = 4, document_limit: int | None = None):
         self.initial_path = Path(dataset_path)
         self.dataset_name = self.initial_path.stem
-        self.working_dir = Path(f"data/annotation/{self.dataset_name}")
+        self.working_dir = Path(f"data_new_v5/annotation/{self.dataset_name}")
         self.initial_dir = Path(self.initial_path).parent
         self.cycle_num = cycle_num
         self.document_limit = document_limit
@@ -91,7 +91,7 @@ class EnsembleZELOAnnotator:
         
         score = Score(pairs_path=str(self.pairs_path), scores_path=str(self.ai_scores_path))
         pairs = score.load_pairs()
-        scores = await score.score_pairs(pairs)
+        scores = await score.score_pairs_batch(pairs)
         score.save_scores(scores)
         print(f"Scored {len(scores.scored_pairs)} pairs and saved to {self.ai_scores_path}")
     
@@ -123,7 +123,7 @@ class EnsembleZELOAnnotator:
                     score += 1/3
                 if scored_pair.anthropic_score.score > 0:
                     score += 1/3
-                if scored_pair.gemini_score.score > 0:
+                if scored_pair.groq_score.score > 0:
                     score += 1/3
                 w[j,i] += score
                 w[i,j] += 1 - score
