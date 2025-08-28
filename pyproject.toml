@@ -24,6 +24,7 @@ dependencies = [
     "matplotlib==3.10.3",
     "ipykernel==6.30.0",
     "ipywidgets==8.1.7",
+    "python-dotenv"
 ]
 
 [tool.setuptools.packages.find]

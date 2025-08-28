@@ -66,7 +66,7 @@ class ModelScore(BaseModel):
 class DatasetPairScoredPair(BaseModel):
     pair: DatasetPair
     openai_score: DatasetPairScore
-    gemini_score: DatasetPairScore
+    groq_score: DatasetPairScore
     anthropic_score: DatasetPairScore
 
 
